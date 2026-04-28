@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier — Fine Art Editions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #F1ECE0;
+    --bone-soft: #E8E2D1;
+    --paper: #EDE7D8;
+    --ink: #1A1711;
+    --ink-soft: #2D2921;
+    --stone: #847C6D;
+    --stone-soft: #B8B0A1;
+    --gold: #A08757;
+    --gold-soft: rgba(160, 135, 87, 0.18);
+    --line: rgba(26, 23, 17, 0.14);
+    --line-soft: rgba(26, 23, 17, 0.08);
+
+    --display: 'Fraunces', Georgia, serif;
+    --body: 'Manrope', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 15px;
+    line-height: 1.65;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--ink); color: var(--bone); }
+
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ————————————— NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bone);
+    border-bottom: 1px solid var(--line-soft);
+    backdrop-filter: blur(10px);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 40px;
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .brand-mark {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .brand-name {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    position: relative;
+    padding: 4px 0;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--ink);
+    transition: width 0.4s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .nav-links a:hover::after { width: 100%; }
+
+  .cart-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--body);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .cart-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    background: var(--ink);
+    color: var(--bone);
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: transform 0.25s;
+  }
+  .cart-count.pulse { transform: scale(1.3); }
+
+  /* ————————————— HERO INTRO */
+  .intro {
+    padding: 120px 0 90px;
+    position: relative;
+  }
+  .intro-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 48px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .intro-meta::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--stone);
+  }
+  .intro h1 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(48px, 7vw, 96px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+    color: var(--ink);
+  }
+  .intro h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .intro-sub {
+    margin-top: 40px;
+    max-width: 52ch;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ————————————— SHOWING (main product view) */
+  .showing {
+    padding: 60px 0 140px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .showing-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 64px;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .showing-nav {
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+  }
+  .showing-nav strong {
+    font-weight: 500;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .showing-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .artwork-frame {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--paper);
+    overflow: hidden;
+    transition: opacity 0.4s;
+  }
+  .artwork-frame.fading { opacity: 0; }
+  .artwork-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .artwork-caption {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 12px;
+    color: var(--bone);
+    mix-blend-mode: difference;
+    letter-spacing: 0.05em;
+  }
+
+  .product {
+    padding-top: 12px;
+  }
+  .product-edition {
+    font-family: var(--display);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  .product-title {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+    transition: opacity 0.4s;
+  }
+  .product-title em {
+    font-style: italic;
+  }
+  .product-year {
+    color: var(--stone);
+    font-size: 14px;
+    margin-bottom: 36px;
+    letter-spacing: 0.04em;
+  }
+  .product-desc {
+    color: var(--ink-soft);
+    max-width: 44ch;
+    margin-bottom: 48px;
+    line-height: 1.75;
+  }
+
+  .config {
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
+  }
+  .config-row {
+    margin-bottom: 32px;
+  }
+  .config-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 14px;
+  }
+  .config-label strong {
+    font-weight: 500;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 13px;
+  }
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .option {
+    flex: 1;
+    min-width: 100px;
+    padding: 14px 16px;
+    background: none;
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-family: var(--body);
+    font-size: 13px;
+    color: var(--ink);
+    text-align: left;
+    transition: all 0.2s;
+    line-height: 1.3;
+  }
+  .option small {
+    display: block;
+    color: var(--stone);
+    font-size: 11px;
+    margin-top: 2px;
+    letter-spacing: 0.02em;
+  }
+  .option:hover {
+    border-color: var(--ink);
+  }
+  .option.active {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .option.active small { color: var(--stone-soft); }
+
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+  }
+  .price-meta {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .price {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .buy {
+    width: 100%;
+    padding: 20px;
+    background: var(--ink);
+    color: var(--bone);
+    border: none;
+    cursor: pointer;
+    font-family: var(--body);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+  .buy:hover { background: var(--ink-soft); }
+  .buy.added {
+    background: var(--gold);
+  }
+
+  .ship-note {
+    margin-top: 18px;
+    font-size: 12px;
+    color: var(--stone);
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+
+  /* ————————————— COLLECTION */
+  .collection {
+    padding: 140px 0;
+    border-top: 1px solid var(--line-soft);
+  }
+  .collection-header {
+    margin-bottom: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .collection-title {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .collection-title em { font-style: italic; color: var(--gold); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px 32px;
+  }
+  .grid-item {
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .grid-item:hover {
+    transform: translateY(-4px);
+  }
+  .grid-frame {
+    aspect-ratio: 3/4;
+    background: var(--paper);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .grid-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform 0.8s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .grid-item:hover .grid-frame svg {
+    transform: scale(1.03);
+  }
+  .grid-item.active .grid-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--ink);
+  }
+  .grid-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .grid-name {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .grid-num {
+    font-size: 11px;
+    color: var(--stone);
+    letter-spacing: 0.15em;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+  .grid-price {
+    font-size: 13px;
+    color: var(--stone);
+    margin-top: 4px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ————————————— STUDIO */
+  .studio {
+    padding: 140px 0;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bone-soft);
+  }
+  .studio-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .studio-label {
+    font-size: 11px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 40px;
+  }
+  .studio-text h2 {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: clamp(32px, 3.5vw, 44px);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+  }
+  .studio-text h2 em { font-style: italic; color: var(--gold); }
+  .studio-text p {
+    color: var(--ink-soft);
+    line-height: 1.85;
+    font-size: 16px;
+    margin-bottom: 24px;
+    max-width: 56ch;
+  }
+  .studio-text p:last-child { margin-bottom: 0; }
+
+  .studio-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .studio-cell {
+    padding: 32px 28px;
+    background: var(--bone-soft);
+  }
+  .studio-cell dt {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 10px;
+  }
+  .studio-cell dd {
+    font-family: var(--display);
+    font-weight: 300;
+    font-size: 20px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .studio-cell dd em { font-style: italic; }
+
+  /* ————————————— FOOTER */
+  footer {
+    padding: 60px 0 40px;
+    border-top: 1px solid var(--line-soft);
+    background: var(--bone);
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--stone);
+    letter-spacing: 0.06em;
+  }
+  .footer-inner a {
+    color: var(--stone);
+    text-decoration: none;
+    margin-left: 32px;
+  }
+  .footer-inner a:hover { color: var(--ink); }
+
+  /* ————————————— TOAST */
+  .toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--ink);
+    color: var(--bone);
+    padding: 16px 28px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+    z-index: 200;
+    pointer-events: none;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ————————————— RESPONSIVE */
+  @media (max-width: 960px) {
+    .wrap, .nav-inner { padding-left: 24px; padding-right: 24px; }
+    .showing-grid { grid-template-columns: 1fr; gap: 48px; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+    .studio-inner { grid-template-columns: 1fr; gap: 48px; }
+    .nav-links { display: none; }
+    .intro { padding: 72px 0 48px; }
+    .showing, .collection, .studio { padding-top: 80px; padding-bottom: 80px; }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .options { flex-direction: column; }
+    .option { min-width: auto; }
+    .product-title { font-size: 40px; }
+    .collection-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">Atelier</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#showing">Showing</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#studio">Studio</a></li>
+    </ul>
+    <button class="cart-btn">
+      Bag <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<section class="intro wrap">
+  <div class="intro-meta">Editions 2026 · Amsterdam</div>
+  <h1>Works on <em>paper,</em> canvas and glass.</h1>
+  <p class="intro-sub">
+    A small studio releasing limited-edition fine art prints — produced on archival paper, stretched canvas with a deep black floater frame, or mounted beneath museum-grade plexiglass. Each edition numbered, signed, and shipped within Europe.
+  </p>
+</section>
+
+<section class="showing wrap" id="showing">
+  <div class="showing-header">
+    <div class="section-label">Currently Showing</div>
+    <div class="showing-nav">
+      <span>Work</span><strong id="workNum">01</strong>&nbsp;/&nbsp;<span id="workTotal">06</span>
+    </div>
+  </div>
+
+  <div class="showing-grid">
+    <div class="artwork-frame" id="mainFrame">
+      <!-- artwork swapped by JS -->
+      <div class="artwork-caption" id="mainCaption">— Atelier editions —</div>
+    </div>
+
+    <div class="product">
+      <div class="product-edition" id="edition">Edition of 50 · Signed</div>
+      <h2 class="product-title" id="title">Velvet <em>Women</em></h2>
+      <div class="product-year" id="year">Oil on linen, 2026</div>
+      <p class="product-desc" id="desc">
+        A study in stillness. Muted pigments layered against a bone ground, the figure suggested rather than drawn. Printed at high resolution on archival materials.
+      </p>
+
+      <div class="config">
+        <div class="config-row">
+          <div class="config-label">
+            <span>Material</span><strong id="matLabel">Canvas + Frame</strong>
+          </div>
+          <div class="options" id="materials">
+            <button class="option" data-mat="paper" data-mult="1">
+              Fine Art Paper<small>Hahnemühle 310gsm</small>
+            </button>
+            <button class="option active" data-mat="canvas" data-mult="1.35">
+              Canvas + Frame<small>Black floater, oak reverse</small>
+            </button>
+            <button class="option" data-mat="plexi" data-mult="1.55">
+              Plexiglass<small>4mm museum acrylic</small>
+            </button>
+          </div>
+        </div>
+
+        <div class="config-row">
+          <div class="config-label">
+            <span>Size</span><strong id="sizeLabel">70 × 100 cm</strong>
+          </div>
+          <div class="options" id="sizes">
+            <button class="option" data-size="30x40" data-base="245">30 × 40<small>Small</small></button>
+            <button class="option" data-size="50x70" data-base="485">50 × 70<small>Medium</small></button>
+            <button class="option active" data-size="70x100" data-base="795">70 × 100<small>Large</small></button>
+            <button class="option" data-size="90x120" data-base="1195">90 × 120<small>Statement</small></button>
+          </div>
+        </div>
+
+        <div class="price-row">
+          <div class="price-meta">Incl. BTW &amp; EU shipping</div>
+          <div class="price" id="price">€ 1.073</div>
+        </div>
+
+        <button class="buy" id="buy">Add to bag</button>
+        <p class="ship-note">
+          Produced on demand — 7 to 12 business days to Amsterdam. Signed and numbered by hand. Returns accepted within 14 days on unopened editions.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="collection wrap" id="collection">
+  <div class="collection-header">
+    <h2 class="collection-title">The <em>Collection.</em></h2>
+    <div class="section-label">Six works · Spring ’26</div>
+  </div>
+  <div class="grid" id="grid">
+    <!-- populated by JS -->
+  </div>
+</section>
+
+<section class="studio" id="studio">
+  <div class="wrap studio-inner">
+    <div>
+      <div class="studio-label">The Studio</div>
+      <dl class="studio-detail">
+        <div class="studio-cell">
+          <dt>Based in</dt>
+          <dd>Amsterdam</dd>
+        </div>
+        <div class="studio-cell">
+          <dt>Edition sizes</dt>
+          <dd>25 — 100</dd>
+        </div>
+        <div class="studio-cell">
+          <dt>Print partner</dt>
+          <dd><em>theprintspace</em></dd>
+        </div>
+        <div class="studio-cell">
+          <dt>Shipping</dt>
+          <dd>EU &amp; UK</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="studio-text">
+      <h2>Small editions, <em>long</em> conversations.</h2>
+      <p>
+        Atelier is a one-person studio producing limited runs of contemporary works — painted, photographed, and composed for the wall. Everything is printed on demand through a fine-art fulfilment partner, which means no warehouse, no overstock, and no compromise on material.
+      </p>
+      <p>
+        The collection changes slowly. A handful of pieces per season, each available until the edition sells out. If you’re interested in commissions or wholesale, the studio answers within three days.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 Atelier. Editions numbered and signed.</div>
+    <nav>
+      <a href="#">Shipping</a>
+      <a href="#">Returns</a>
+      <a href="#">Contact</a>
+      <a href="#">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Added to bag</div>
+
+<script>
+// ————————————— Catalogue
+const works = [
+  {
+    id: 1, name: 'Velvet Women', year: 'Oil on linen, 2026', edition: 'Edition of 50 · Signed',
+    desc: 'A study in stillness. Muted pigments layered against a bone ground, the figure suggested rather than drawn. Printed at high resolution on archival materials.',
+    svg: artOnyx(), theme: 'onyx'
+  },
+  {
+    id: 2, name: 'The Quiet Hour', year: 'Pigment study, 2026', edition: 'Edition of 75 · Signed',
+    desc: 'Horizontal bands of warmth and cool — an interior remembered, not observed. Reproduction calibrated for archival paper and canvas.',
+    svg: artVerdant(), theme: 'verdant'
+  },
+  {
+    id: 3, name: 'Terra Cotta Memory', year: 'Mixed media, 2025', edition: 'Edition of 40 · Signed',
+    desc: 'Rust and ochre meeting cream. Inspired by walls in the Alfama. Printed full-bleed on cotton rag or stretched linen.',
+    svg: artTerra(), theme: 'terra'
+  },
+  {
+    id: 4, name: 'Burgundy Noon', year: 'Oil, 2025', edition: 'Edition of 30 · Signed',
+    desc: 'A dense, contemplative composition in deep red and gold. Best shown under natural light on a matte surface.',
+    svg: artBurgundy(), theme: 'burgundy'
+  },
+  {
+    id: 5, name: 'Shroud', year: 'Charcoal & gesso, 2026', edition: 'Edition of 25 · Signed',
+    desc: 'Deep black over gessoed ground. Edition kept small; prints reproduce every texture of the original surface.',
+    svg: artShroud(), theme: 'shroud'
+  },
+  {
+    id: 6, name: 'Silt', year: 'Pigment on paper, 2026', edition: 'Edition of 100 · Signed',
+    desc: 'Soft greys drifting into warm bone. A quiet piece — made for a hallway, a bedroom, a reading chair.',
+    svg: artSilt(), theme: 'silt'
+  }
+];
+
+// ————————————— Artwork generators (SVG placeholders)
+function artOnyx() {
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="o1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1a1a2e"/><stop offset="1" stop-color="#0d0d1f"/>
+      </linearGradient>
+      <linearGradient id="o2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e8dfce"/><stop offset="1" stop-color="#d4c9b0"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#o1)"/>
+    <rect x="0" y="240" width="300" height="160" fill="url(#o2)" opacity="0.92"/>
+    <ellipse cx="150" cy="200" rx="45" ry="90" fill="#0a0a18" opacity="0.85"/>
+    <ellipse cx="150" cy="200" rx="38" ry="78" fill="#1a1a2e" opacity="0.6"/>
+  </svg>`;
+}
+function artVerdant() {
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#5a6148"/>
+    <rect y="0" width="300" height="130" fill="#3d4234"/>
+    <rect y="130" width="300" height="110" fill="#78775d"/>
+    <rect y="240" width="300" height="100" fill="#a8a07e"/>
+    <rect y="340" width="300" height="60" fill="#c4b894"/>
+  </svg>`;
+}
+function artTerra() {
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="t1" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#c4642f"/><stop offset="1" stop-color="#8a3d1a"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#t1)"/>
+    <path d="M0,260 Q150,180 300,240 L300,400 L0,400 Z" fill="#e8dcc0"/>
+    <circle cx="220" cy="120" r="40" fill="#e8dcc0" opacity="0.85"/>
+  </svg>`;
+}
+function artBurgundy() {
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="b1" cx="0.5" cy="0.5" r="0.8">
+        <stop offset="0" stop-color="#7a1a2e"/><stop offset="1" stop-color="#3d0d18"/>
+      </radialGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#b1)"/>
+    <rect x="110" y="80" width="80" height="240" fill="#a08757" opacity="0.8"/>
+    <rect x="115" y="85" width="70" height="230" fill="#1a0a10" opacity="0.4"/>
+  </svg>`;
+}
+function artShroud() {
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <rect width="300" height="400" fill="#e8dfce"/>
+    <path d="M60,80 L240,80 L210,320 L90,320 Z" fill="#0a0a0a"/>
+    <path d="M90,320 L150,360 L210,320 Z" fill="#1a1a1a"/>
+  </svg>`;
+}
+function artSilt() {
+  return `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="s1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c8c0b0"/><stop offset="0.5" stop-color="#b0a898"/><stop offset="1" stop-color="#e8dfce"/>
+      </linearGradient>
+    </defs>
+    <rect width="300" height="400" fill="url(#s1)"/>
+    <ellipse cx="150" cy="220" rx="100" ry="60" fill="#8a8270" opacity="0.35"/>
+  </svg>`;
+}
+
+// ————————————— State
+const state = {
+  currentWork: 0,
+  material: 'canvas',
+  materialMult: 1.35,
+  materialLabel: 'Canvas + Frame',
+  size: '70x100',
+  sizeBase: 795,
+  sizeLabel: '70 × 100 cm',
+  cart: 0
+};
+
+// ————————————— DOM refs
+const mainFrame = document.getElementById('mainFrame');
+const mainCaption = document.getElementById('mainCaption');
+const titleEl = document.getElementById('title');
+const yearEl = document.getElementById('year');
+const descEl = document.getElementById('desc');
+const editionEl = document.getElementById('edition');
+const priceEl = document.getElementById('price');
+const workNum = document.getElementById('workNum');
+const workTotal = document.getElementById('workTotal');
+const matLabel = document.getElementById('matLabel');
+const sizeLabel = document.getElementById('sizeLabel');
+const cartCount = document.getElementById('cartCount');
+const toast = document.getElementById('toast');
+
+// ————————————— Render functions
+function renderWork(idx) {
+  const w = works[idx];
+  state.currentWork = idx;
+
+  mainFrame.classList.add('fading');
+  setTimeout(() => {
+    // keep caption element; replace SVG
+    mainFrame.innerHTML = w.svg + `<div class="artwork-caption">${w.name} · ${w.year}</div>`;
+    mainFrame.classList.remove('fading');
+  }, 200);
+
+  titleEl.innerHTML = formatTitle(w.name);
+  yearEl.textContent = w.year;
+  descEl.textContent = w.desc;
+  editionEl.textContent = w.edition;
+  workNum.textContent = String(idx + 1).padStart(2, '0');
+
+  // active state in grid
+  document.querySelectorAll('.grid-item').forEach((el, i) => {
+    el.classList.toggle('active', i === idx);
+  });
+
+  updatePrice();
+  // scroll to showing only if user clicked from grid
+  if (window.pageYOffset > document.getElementById('showing').offsetTop - 100) {
+    window.scrollTo({ top: document.getElementById('showing').offsetTop - 40, behavior: 'smooth' });
+  }
+}
+
+function formatTitle(name) {
+  // render second word in italic for typographic feel
+  const parts = name.split(' ');
+  if (parts.length === 1) return parts[0];
+  return parts[0] + ' <em>' + parts.slice(1).join(' ') + '</em>';
+}
+
+function updatePrice() {
+  const raw = state.sizeBase * state.materialMult;
+  const rounded = Math.round(raw / 5) * 5;
+  priceEl.textContent = '€ ' + rounded.toLocaleString('nl-NL');
+  matLabel.textContent = state.materialLabel;
+  sizeLabel.textContent = state.sizeLabel;
+}
+
+// ————————————— Build collection grid
+function buildGrid() {
+  const grid = document.getElementById('grid');
+  works.forEach((w, i) => {
+    const el = document.createElement('div');
+    el.className = 'grid-item' + (i === 0 ? ' active' : '');
+    el.innerHTML = `
+      <div class="grid-frame">${w.svg}</div>
+      <div class="grid-meta">
+        <div>
+          <div class="grid-name">${formatTitle(w.name)}</div>
+          <div class="grid-price">From € ${Math.round((245 * 1) / 5) * 5} · ${w.edition.split(' · ')[0]}</div>
+        </div>
+        <div class="grid-num">№ ${String(i + 1).padStart(2, '0')}</div>
+      </div>`;
+    el.addEventListener('click', () => renderWork(i));
+    grid.appendChild(el);
+  });
+  workTotal.textContent = String(works.length).padStart(2, '0');
+}
+
+// ————————————— Config listeners
+document.querySelectorAll('#materials .option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#materials .option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.material = btn.dataset.mat;
+    state.materialMult = parseFloat(btn.dataset.mult);
+    state.materialLabel = btn.childNodes[0].textContent.trim();
+    updatePrice();
+  });
+});
+document.querySelectorAll('#sizes .option').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#sizes .option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.size = btn.dataset.size;
+    state.sizeBase = parseInt(btn.dataset.base);
+    state.sizeLabel = btn.dataset.size.replace('x', ' × ') + ' cm';
+    updatePrice();
+  });
+});
+
+// ————————————— Buy
+document.getElementById('buy').addEventListener('click', () => {
+  state.cart++;
+  cartCount.textContent = state.cart;
+  cartCount.classList.add('pulse');
+  setTimeout(() => cartCount.classList.remove('pulse'), 250);
+
+  const btn = document.getElementById('buy');
+  btn.classList.add('added');
+  btn.textContent = 'Added — view bag';
+  setTimeout(() => {
+    btn.classList.remove('added');
+    btn.textContent = 'Add to bag';
+  }, 1800);
+
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+});
+
+// ————————————— Init
+buildGrid();
+renderWork(0);
+</script>
+
+</body>
+</html>
